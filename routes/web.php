@@ -4,6 +4,7 @@ use App\Http\Controllers\AuthController;
 use App\Http\Controllers\BarangController;
 use App\Http\Controllers\VendorController;
 use Illuminate\Support\Facades\Route;
+use App\Models\Kategori;
 
 Route::get('/', fn () => redirect()->route('vendors.index'));
 
@@ -28,4 +29,8 @@ Route::middleware('auth')->group(function () {
         Route::resource('vendors', VendorController::class)->except(['index', 'show']);
         Route::resource('barang', BarangController::class)->except(['index', 'show']);
     });
+
+});
+Route::get('/cek-kategoris', function () {
+    return Kategori::all();
 });
