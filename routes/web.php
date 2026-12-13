@@ -39,3 +39,6 @@ Route::middleware('auth')->group(function () {
         Route::delete('/armada/{armada}', [ArmadaController::class, 'destroy'])->name('armada.destroy');
     });
 });
+Route::get('/api/zonasi-check', function () {
+    return response()->json(\App\Models\Zonasi::all());
+});
